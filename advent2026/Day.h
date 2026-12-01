@@ -33,8 +33,8 @@ protected:
 	std::list<std::string> realInput;
 
 	void loadInput(const std::string &filename) {
-		testInput = read_file("test/" + filename);
-		realInput = read_file("real/" + filename);
+		testInput = aoc2026::read_file("test/" + filename);
+		realInput = aoc2026::read_file("real/" + filename);
 	}
 
 	virtual std::string partA(const std::list<std::string> &input) { return ""; }

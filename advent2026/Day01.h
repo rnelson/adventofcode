@@ -49,7 +49,7 @@ protected:
 			}
 		}
 
-		return sort_map_by_value<std::string, long>(map);
+		return aoc2026::sort_map_by_value<std::string, long>(map);
 	}
 };
 

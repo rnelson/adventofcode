@@ -44,7 +44,7 @@ int main(const int argc, char **argv) {
 	} catch (std::exception &e) {
 		std::cerr << e.what() << std::endl;
 		std::cerr << "unknown day " << dayNumber << ", terminating" << std::endl;
-		get_enter();
+		aoc2026::get_enter();
 
 		return -1;
 	}
