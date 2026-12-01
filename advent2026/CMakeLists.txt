@@ -4,7 +4,8 @@ project(advent2026)
 set(CMAKE_CXX_STANDARD 26)
 
 add_executable(advent2026 main.cpp
-        Day01.h
         Day.h
         helpers.h
-        DayPicker.h)
+        DayPicker.h
+        Day01.h
+        Day02.h)
