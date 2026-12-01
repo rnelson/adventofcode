@@ -3,7 +3,7 @@
 #include "DayPicker.h"
 #include "helpers.h"
 
-int main() {
+int main(int argc, char** argv) {
     std::cout << R"(                AAA                                      CCCCCCCCCCCCC      222222222222222         000000000      222222222222222            66666666 )" << std::endl;
     std::cout << R"(               A:::A                                  CCC::::::::::::C     2:::::::::::::::22     00:::::::::00   2:::::::::::::::22         6::::::6 )" << std::endl;
     std::cout << R"(              A:::::A                               CC:::::::::::::::C     2::::::222222:::::2  00:::::::::::::00 2::::::222222:::::2       6::::::6 )" << std::endl;
@@ -23,9 +23,16 @@ int main() {
     std::cout << std::endl << std::endl;
 
     int dayNumber = -1;
-    std::cout << "Day? ";
-    std::cin >> dayNumber;
-    std::cout << std::endl << std::endl;
+
+    if (argc == 1) {
+        std::cout << "Day? ";
+        std::cin >> dayNumber;
+        std::cout << std::endl << std::endl;
+    } else {
+        char *p;
+        const long i = strtol(argv[1], &p, 10);
+        dayNumber = static_cast<int>(i);
+    }
 
     try {
         Day *day = DayPicker::get_day(dayNumber);
