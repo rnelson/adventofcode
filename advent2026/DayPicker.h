@@ -9,22 +9,22 @@
 
 class DayPicker {
 public:
-    static Day *get_day(const int dayNumber) {
-        Day *day;
+	static Day *get_day(const int dayNumber) {
+		Day *day;
 
-        switch (dayNumber) {
-            case 1:
-                day = new Day01();
-                break;
-            case 2:
-                day = new Day02();
-                break;
-            default:
-                throw std::range_error("unknown day");
-        }
+		switch (dayNumber) {
+			case 1:
+				day = new Day01();
+				break;
+			case 2:
+				day = new Day02();
+				break;
+			default:
+				throw std::range_error("unknown day");
+		}
 
-        return day;
-    }
+		return day;
+	}
 };
 
 #endif //ADVENT2026_DAYPICKER_H
