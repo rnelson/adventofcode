@@ -9,11 +9,12 @@
 #include <iostream.h>
 #include <string.h>
 #else
-#include <cstring>
 #include <iostream>
 #include <string>
 #endif // _MSC_VER < 1916
 
+#include "CDay.h"
+#include "CDay1.h"
 #include "helpers.h"
 
 

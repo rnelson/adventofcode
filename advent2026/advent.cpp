@@ -8,7 +8,27 @@ using namespace std;
 
 int main(int argc, char* argv[])
 {
-	cout << "Hello!" << endl;
+	int dayNumber = -1;
+	CDay* day;
+
+	cout << "              ADVENT OF CODE" << endl;
+	cout << "                    2026" << endl;
+	cout << endl << endl;
+	cout << "Day? ";
+	cin >> dayNumber;
+	cout << endl << endl;
+
+	switch (dayNumber) {
+	case 1:
+		day = new CDay1();
+		day->run();
+		break;
+	default:
+		cerr << "unknown day " << dayNumber << ", terminating" << endl;
+		getenter();
+		return -1;
+	}
+
 	getenter();
 	return 0;
 }
