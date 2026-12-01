@@ -4,7 +4,7 @@
 #include <iostream>
 
 #include "Day.h"
-#include "Day1.h"
+#include "Day01.h"
 
 class DayPicker {
 public:
@@ -13,7 +13,7 @@ public:
 
         switch (dayNumber) {
             case 1:
-                day = new Day1();
+                day = new Day01();
                 break;
             default:
                 throw std::range_error("unknown day");

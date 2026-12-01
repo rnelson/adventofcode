@@ -4,6 +4,7 @@
 #include <fstream>
 #include <iostream>
 #include <list>
+#include <string>
 
 inline void get_enter() {
     std::string s;
@@ -12,12 +13,12 @@ inline void get_enter() {
     std::getline(std::cin, s);
 }
 
-inline std::list<std::string> readFile(const std::string &filename) {
+inline std::list<std::string> read_file(const std::string &filename) {
     std::list<std::string> results;
 
     if (std::ifstream f(filename); f.is_open()) {
         std::string line;
-        while (getline(f, line)) {
+        while (std::getline(f, line)) {
             results.push_back(line);
         }
 

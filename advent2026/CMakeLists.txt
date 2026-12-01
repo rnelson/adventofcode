@@ -1,10 +1,10 @@
 cmake_minimum_required(VERSION 4.4)
 project(advent2026)
 
-set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD 26)
 
 add_executable(advent2026 main.cpp
-        Day1.h
+        Day01.h
         Day.h
         helpers.h
         DayPicker.h)
