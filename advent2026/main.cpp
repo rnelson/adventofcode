@@ -19,7 +19,7 @@ int main(const int argc, char** argv) {
     std::cout << R"(    A:::::A             A:::::A o:::::ooooo:::::o  C:::::CCCCCCCC::::C     2:::::2       2222220:::::::000:::::::02:::::2       2222226::::::66666::::::6 )" << std::endl;
     std::cout << R"(   A:::::A               A:::::Ao:::::::::::::::o   CC:::::::::::::::C     2::::::2222222:::::2 00:::::::::::::00 2::::::2222222:::::2 66:::::::::::::66 )" << std::endl;
     std::cout << R"(  A:::::A                 A:::::Aoo:::::::::::oo      CCC::::::::::::C     2::::::::::::::::::2   00:::::::::00   2::::::::::::::::::2   66:::::::::66 )" << std::endl;
-    std::cout << R"( AAAAAA                   AAAAAAA ooooooooooo           CCCCCCCCCCCCC     22222222222222222222     000000000     22222222222222222222     666666666 )" << std::endl;
+    std::cout << R"(  AAAAAA                   AAAAAAA ooooooooooo           CCCCCCCCCCCCC     22222222222222222222     000000000     22222222222222222222     666666666 )" << std::endl;
     std::cout << std::endl << std::endl;
 
     int dayNumber = -1;
