@@ -3,7 +3,7 @@
 #include "DayPicker.h"
 #include "helpers.h"
 
-int main(int argc, char** argv) {
+int main(const int argc, char** argv) {
     std::cout << R"(                AAA                                      CCCCCCCCCCCCC      222222222222222         000000000      222222222222222            66666666 )" << std::endl;
     std::cout << R"(               A:::A                                  CCC::::::::::::C     2:::::::::::::::22     00:::::::::00   2:::::::::::::::22         6::::::6 )" << std::endl;
     std::cout << R"(              A:::::A                               CC:::::::::::::::C     2::::::222222:::::2  00:::::::::::::00 2::::::222222:::::2       6::::::6 )" << std::endl;

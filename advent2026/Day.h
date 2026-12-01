@@ -13,6 +13,7 @@ public:
     virtual ~Day() = default;
 
     void run() {
+        loadInput(dayName + ".txt");
         const auto testA = partA(testInput);
         const auto testB = partB(testInput);
         const auto realA = partA(realInput);
@@ -35,8 +36,8 @@ protected:
         realInput = read_file("real/" + filename);
     }
 
-    virtual std::string partA(const std::list<std::string> input) { return ""; }
-    virtual std::string partB(const std::list<std::string> input) { return ""; }
+    virtual std::string partA(const std::list<std::string> &input) { return ""; }
+    virtual std::string partB(const std::list<std::string> &input) { return ""; }
 };
 
 #endif //ADVENT2026_DAY_H

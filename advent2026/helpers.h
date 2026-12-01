@@ -1,10 +1,13 @@
 ﻿#ifndef ADVENT2026_HELPERS_H
 #define ADVENT2026_HELPERS_H
 
+#include <algorithm>
 #include <fstream>
 #include <iostream>
 #include <list>
+#include <map>
 #include <string>
+#include <vector>
 
 inline void get_enter() {
     std::string s;
@@ -28,6 +31,22 @@ inline std::list<std::string> read_file(const std::string &filename) {
     }
 
     return results;
+}
+
+template<class TKey, class TValue>
+std::vector<std::pair<TKey, TValue>> sort_map_by_value(std::map<TKey, TValue> &map) {
+    std::vector<std::pair<TKey, TValue>> result;
+
+    struct {
+        bool operator() (std::pair<TKey, TValue> &a, std::pair<TKey, TValue> &b) { return a.second < b.second; }
+    } cmp;
+
+    for (auto it : map) {
+        result.push_back(it);
+    }
+
+    std::sort(result.begin(), result.end(), cmp);
+    return result;
 }
 
 #endif //ADVENT2026_HELPERS_H
