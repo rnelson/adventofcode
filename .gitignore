@@ -688,3 +688,9 @@ $RECYCLE.BIN/
 advent*.f/a.out
 advent*.f/*.mod
 advent*.f/*.o
+
+advent2026/advent2026
+advent2026/CMakeCache.txt
+advent2026/CMakeFiles
+advent2026/Makefile
+advent2026/cmake_install.cmake
