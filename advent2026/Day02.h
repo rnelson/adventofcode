@@ -8,7 +8,7 @@ public:
 
 protected:
 	std::string partA(const std::list<std::string> &input) override {
-		const auto& program = std::string("obbvb");
+		const auto &program = input.front();
 		auto currentWaypoint = segment_.at(0);
 		std::string::size_type waypointIndex = 0;
 
@@ -21,52 +21,35 @@ protected:
 	}
 
 	std::string partB(const std::list<std::string> &input) override {
-		const auto& program = input.front(); // std::string("rybryb");
-		const auto uniq = aoc2026::get_unique_characters(program);
-		std::string::size_type distance = 0;
-
-		auto currentWaypoint = program.at(0);
-
-		auto available_letters = uniq;
-		while (!available_letters.empty()) {
-			// Find the best option, that which is the furthest from our starting point
-			auto [bestWaypoint, bestWaypointDistance] = find_furthest_segment(currentWaypoint, available_letters);
-
-			// Add that distance times the number of occurrences in the program
-			distance += std::ranges::count(program, bestWaypoint) * bestWaypointDistance;
-
-			// Remove that waypoint from the available options
-			available_letters.erase(std::ranges::remove(available_letters, bestWaypoint).begin(), available_letters.end());
-
-			// Update our waypoint to the next best
-			auto [nextBestWaypoint, nextBestWaypointDistance] = find_furthest_segment(currentWaypoint, available_letters);
-			currentWaypoint = nextBestWaypoint;
-		}
-
-		return std::to_string(distance);
+		const auto &program = sort_program(input.front());
+		std::cout << "sorted program: " << program << std::endl;
+		return partA(std::list {program});
 	}
 
 private:
 	const std::string segment_ = "roygbv";
 
-	[[nodiscard]] std::pair<char, std::string::size_type> find_furthest_segment(const char currentWaypoint, const std::string &availableWaypoints) const {
-		char bestWaypoint = '?';
-		std::string::size_type bestWaypointDistance = 0;
+	[[nodiscard]] static std::string sort_program(const std::string &program) {
+		std::string sortedProgram;
 
-		//std::cout << ">>>>> availableWaypoints: " << availableWaypoints << std::endl;
+		// Count the number of instances of each waypoint letter
+		const auto rCount = std::ranges::count(program, 'r');
+		const auto oCount = std::ranges::count(program, 'o');
+		const auto yCount = std::ranges::count(program, 'y');
+		const auto gCount = std::ranges::count(program, 'g');
+		const auto bCount = std::ranges::count(program, 'b');
+		const auto vCount = std::ranges::count(program, 'v');
 
-		for (const auto &ch: availableWaypoints) {
-			const auto distance = goto_next_segment(currentWaypoint, ch);
-			//std::cout << ">> (considering " << ch << " at a distance of " << distance << ")" << std::endl;
-			if (distance > bestWaypointDistance) {
-				bestWaypoint = ch;
-				bestWaypointDistance = distance;
-			}
-		}
+		// ...and simply add them in order from furthest to closest, knowing we will always
+		// start at a waypoint 'r'
+		for (auto i = 0; i < rCount; i++) { sortedProgram.append("r"); }
+		for (auto i = 0; i < vCount; i++) { sortedProgram.append("v"); }
+		for (auto i = 0; i < bCount; i++) { sortedProgram.append("b"); }
+		for (auto i = 0; i < gCount; i++) { sortedProgram.append("g"); }
+		for (auto i = 0; i < yCount; i++) { sortedProgram.append("y"); }
+		for (auto i = 0; i < oCount; i++) { sortedProgram.append("o"); }
 
-		//std::cout << ">> best option from " << currentWaypoint << " is " << bestWaypoint << " at a distance of " << bestWaypointDistance << std::endl;
-
-		return {bestWaypoint, bestWaypointDistance};
+		return sortedProgram;
 	}
 
 	[[nodiscard]] std::string::size_type goto_next_segment(const char currentWaypoint, const char destinationWaypoint) const {
