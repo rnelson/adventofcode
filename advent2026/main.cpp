@@ -51,7 +51,7 @@ int main(const int argc, char **argv) {
 			aoc2026::timing::start_timer(timerName);
 
 			try {
-				Day *day;
+				Day *day = nullptr;
 				try {
 					day = DayPicker::get_day(d);
 					ranDays.insert(d);
