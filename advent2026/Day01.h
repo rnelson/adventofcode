@@ -6,8 +6,7 @@
 
 class Day01 : public Day {
 public:
-	Day01() :
-		Day("Day01") {}
+	Day01() : Day("Day01") {}
 
 protected:
 	std::string partA(const std::list<std::string> &input) override {
@@ -38,7 +37,7 @@ protected:
 		return std::to_string(result);
 	}
 
-	static std::vector<std::pair<std::string, long> > get_sorted_pairs(const std::list<std::string> &input) {
+	static std::vector<std::pair<std::string, long>> get_sorted_pairs(const std::list<std::string> &input) {
 		std::map<std::string, long> map;
 
 		for (const auto &line: input) {
@@ -53,4 +52,4 @@ protected:
 	}
 };
 
-#endif //ADVENT2026_DAY01_H
+#endif // ADVENT2026_DAY01_H

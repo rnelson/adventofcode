@@ -4,7 +4,9 @@
 #include "helpers.h"
 
 static void printHeader();
+
 static int getDayNumber(int, char **);
+
 static bool runDay(int, bool printError = true, bool doIndividualTimer = false);
 
 int main(const int argc, char **argv) {
@@ -59,6 +61,7 @@ int main(const int argc, char **argv) {
 }
 
 static void printHeader() {
+	// clang-format off
 	// @formatter:off
 	std::cout << R"(                AAA                                      CCCCCCCCCCCCC      222222222222222         000000000      222222222222222            66666666 )" << std::endl;
 	std::cout << R"(               A:::A                                  CCC::::::::::::C     2:::::::::::::::22     00:::::::::00   2:::::::::::::::22         6::::::6 )" << std::endl;
@@ -78,6 +81,7 @@ static void printHeader() {
 	std::cout << R"(  AAAAAA                   AAAAAAA ooooooooooo           CCCCCCCCCCCCC     22222222222222222222     000000000     22222222222222222222     666666666 )" << std::endl;
 	std::cout << std::endl << std::endl;
 	// @formatter:on
+	// clang-format on
 }
 
 static int getDayNumber(const int argc, char **argv) {
@@ -101,14 +105,15 @@ static bool runDay(const int dayNumber, const bool printError, const bool doIndi
 	bool dayRan = true;
 
 	// Start the timer, if requested
-	if (doIndividualTimer) aoc2026::timing::start_timer(timerName);
+	if (doIndividualTimer)
+		aoc2026::timing::start_timer(timerName);
 
 	try {
 		Day *day = nullptr;
 
 		try {
 			day = DayPicker::get_day(dayNumber);
-		} catch (std::exception&) {
+		} catch (std::exception &) {
 			if (printError) {
 				std::cerr << "error: unknown day " << dayNumber << ", terminating" << std::endl;
 			}
@@ -124,7 +129,8 @@ static bool runDay(const int dayNumber, const bool printError, const bool doIndi
 	}
 
 	// Stop the timer, if requested
-	if (doIndividualTimer) aoc2026::timing::stop_timer(timerName);
+	if (doIndividualTimer)
+		aoc2026::timing::stop_timer(timerName);
 
 	return dayRan;
 }

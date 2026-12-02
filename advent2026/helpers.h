@@ -52,7 +52,7 @@ namespace aoc2026 {
 
 	template<class TKey, class TValue>
 	std::vector<std::pair<TKey, TValue>> sort_map_by_value(std::map<TKey, TValue> &map) {
-		std::vector<std::pair<TKey, TValue> > result;
+		std::vector<std::pair<TKey, TValue>> result;
 
 		struct {
 			bool operator()(std::pair<TKey, TValue> &a, std::pair<TKey, TValue> &b) { return a.second < b.second; }
@@ -77,21 +77,13 @@ namespace aoc2026 {
 			_timers.insert_or_assign(name + suffix, timer);
 		}
 
-		static void start_timer(const std::string &name) {
-			_add_timer(name, START_SUFFIX);
-		}
+		static void start_timer(const std::string &name) { _add_timer(name, START_SUFFIX); }
 
-		static void start_timer() {
-			start_timer(DEFAULT_TIMER_NAME);
-		}
+		static void start_timer() { start_timer(DEFAULT_TIMER_NAME); }
 
-		static void stop_timer(const std::string &name) {
-			_add_timer(name, STOP_SUFFIX);
-		}
+		static void stop_timer(const std::string &name) { _add_timer(name, STOP_SUFFIX); }
 
-		static void stop_timer() {
-			stop_timer(DEFAULT_TIMER_NAME);
-		}
+		static void stop_timer() { stop_timer(DEFAULT_TIMER_NAME); }
 
 		static double get_duration(const std::string &name) {
 			const auto startTimer = _timers[name + START_SUFFIX];
@@ -101,10 +93,8 @@ namespace aoc2026 {
 			return duration.count();
 		}
 
-		static double get_duration() {
-			return get_duration(DEFAULT_TIMER_NAME);
-		}
-	}
-}
+		static double get_duration() { return get_duration(DEFAULT_TIMER_NAME); }
+	} // namespace timing
+} // namespace aoc2026
 
-#endif //ADVENT2026_HELPERS_H
+#endif // ADVENT2026_HELPERS_H

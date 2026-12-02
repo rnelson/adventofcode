@@ -22,16 +22,14 @@ protected:
 
 	std::string partB(const std::list<std::string> &input) override {
 		const auto &program = sort_program(input.front());
-		return partA(std::list {program});
+		return partA(std::list{program});
 	}
 
 private:
 	const std::string segment_ = "roygbv";
 
 	static bool sorted_compare(const char &a, const char &b) {
-		static std::map<char, int> valueMap = {
-			{'r', 0}, {'v', 1}, {'b', 2}, {'g', 3}, {'o', 4}, {'y', 5}
-		};
+		static std::map<char, int> valueMap = {{'r', 0}, {'v', 1}, {'b', 2}, {'g', 3}, {'o', 4}, {'y', 5}};
 
 		return valueMap[a] < valueMap[b];
 	}
@@ -43,7 +41,8 @@ private:
 		return sortedProgram;
 	}
 
-	[[nodiscard]] std::string::size_type goto_next_segment(const char currentWaypoint, const char destinationWaypoint) const {
+	[[nodiscard]] std::string::size_type goto_next_segment(const char currentWaypoint,
+														   const char destinationWaypoint) const {
 		const auto ch = segment_.find(currentWaypoint);
 
 		// Get the index of the destination in our string
@@ -72,4 +71,4 @@ private:
 	}
 };
 
-#endif //ADVENT2026_DAY02_H
+#endif // ADVENT2026_DAY02_H

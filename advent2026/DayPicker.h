@@ -31,4 +31,4 @@ public:
 	}
 };
 
-#endif //ADVENT2026_DAYPICKER_H
+#endif // ADVENT2026_DAYPICKER_H

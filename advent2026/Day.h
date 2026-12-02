@@ -51,4 +51,4 @@ protected:
 	virtual std::string partB(const std::list<std::string> &input) { return ""; }
 };
 
-#endif //ADVENT2026_DAY_H
+#endif // ADVENT2026_DAY_H

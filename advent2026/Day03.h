@@ -5,11 +5,12 @@
 class Day03 : public Day {
 public:
 	Day03() : Day("Day03") {}
+
 protected:
 	std::string partA(const std::list<std::string> &input) override {
 		std::string result;
 
-		for (const auto& line : input) {
+		for (const auto &line: input) {
 			result += line;
 		}
 
@@ -19,7 +20,7 @@ protected:
 	std::string partB(const std::list<std::string> &input) override {
 		std::string result;
 
-		for (const auto& line : input) {
+		for (const auto &line: input) {
 			result += line;
 		}
 
@@ -27,4 +28,4 @@ protected:
 	}
 };
 
-#endif //ADVENT2026_DAY03_H
+#endif // ADVENT2026_DAY03_H
