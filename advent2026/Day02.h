@@ -21,7 +21,7 @@ protected:
 	}
 
 	std::string partB(const std::list<std::string> &input) override {
-		const auto& program = std::string("rybryb");
+		const auto& program = input.front(); // std::string("rybryb");
 		const auto uniq = aoc2026::get_unique_characters(program);
 		std::string::size_type distance = 0;
 
@@ -29,50 +29,18 @@ protected:
 
 		auto available_letters = uniq;
 		while (!available_letters.empty()) {
-			auto bestOption = find_furthest_segment(currentWaypoint, available_letters);
-			distance += std::ranges::count(program, bestOption.first) * bestOption.second;
+			// Find the best option, that which is the furthest from our starting point
+			auto [bestWaypoint, bestWaypointDistance] = find_furthest_segment(currentWaypoint, available_letters);
 
-			available_letters = available_letters.erase(program.find(currentWaypoint));
-			currentWaypoint = bestOption.first;
-		}
+			// Add that distance times the number of occurrences in the program
+			distance += std::ranges::count(program, bestWaypoint) * bestWaypointDistance;
 
-		return std::to_string(distance);
-	}
+			// Remove that waypoint from the available options
+			available_letters.erase(std::ranges::remove(available_letters, bestWaypoint).begin(), available_letters.end());
 
-	std::string partB2(const std::list<std::string> &input) {
-		const auto& program = std::string("rybryb");
-		auto currentWaypoint = segment_.at(0);
-		const auto uniq = aoc2026::get_unique_characters(program);
-		std::string::size_type distance = 0;
-
-		auto available_letters = uniq;
-		while (!available_letters.empty()) {
-			std::cout << "[[available_letters=" << available_letters << "]]" << std::endl;
-			auto waypoint = available_letters.front();
-			auto distancePer = goto_next_segment(currentWaypoint, waypoint);
-			auto waypointLocation = 0;
-
-			for (auto i = 1; i < available_letters.size(); i++) {
-				auto alternateWaypoint = available_letters.at(i);
-				auto alternateDistancePer = goto_next_segment(currentWaypoint, alternateWaypoint);
-
-				if (alternateDistancePer > distancePer) {
-					waypoint = alternateWaypoint;
-					distancePer = alternateDistancePer;
-					waypointLocation = i;
-
-					std::cout << "[[alternateDistancePer(" << alternateDistancePer << ") > distancePer(" << distancePer << ")]]" << std::endl;
-					std::cout << "[[[waypoint=" << waypoint << ", distancePer=" << distancePer << ", waypointLocation=" << waypointLocation << "]]]" << std::endl;
-				}
-			}
-
-			// Our next longest move is always the same waypoint type, so do all of that waypoint
-			distance += std::ranges::count(program, waypoint) * distancePer;
-
-			// Remove this waypoint from the available options
-			std::cout << "(( available_letters: " << available_letters << " -> ";
-			available_letters = available_letters.erase(waypointLocation);
-			std::cout << available_letters << "))" << std::endl;
+			// Update our waypoint to the next best
+			auto [nextBestWaypoint, nextBestWaypointDistance] = find_furthest_segment(currentWaypoint, available_letters);
+			currentWaypoint = nextBestWaypoint;
 		}
 
 		return std::to_string(distance);
@@ -83,18 +51,20 @@ private:
 
 	[[nodiscard]] std::pair<char, std::string::size_type> find_furthest_segment(const char currentWaypoint, const std::string &availableWaypoints) const {
 		char bestWaypoint = '?';
-		std::string::size_type bestWaypointDistance = -1;
+		std::string::size_type bestWaypointDistance = 0;
+
+		//std::cout << ">>>>> availableWaypoints: " << availableWaypoints << std::endl;
 
 		for (const auto &ch: availableWaypoints) {
 			const auto distance = goto_next_segment(currentWaypoint, ch);
-			std::cout << ">> (considering " << ch << " at a distance of " << distance << ")" << std::endl;
+			//std::cout << ">> (considering " << ch << " at a distance of " << distance << ")" << std::endl;
 			if (distance > bestWaypointDistance) {
 				bestWaypoint = ch;
 				bestWaypointDistance = distance;
 			}
 		}
 
-		std::cout << ">> best option from " << currentWaypoint << " is " << bestWaypoint << " at a distance of " << bestWaypointDistance << std::endl;
+		//std::cout << ">> best option from " << currentWaypoint << " is " << bestWaypoint << " at a distance of " << bestWaypointDistance << std::endl;
 
 		return {bestWaypoint, bestWaypointDistance};
 	}
