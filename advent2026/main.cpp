@@ -40,7 +40,7 @@ int main(const int argc, char **argv) {
 	aoc2026::start_timer();
 	std::ios_base::sync_with_stdio(false);
 
-	if (dayNumber < 0) {
+	if (dayNumber < 1) {
 		for (auto d = 0; d < 12; d++) {
 			try {
 				Day *day = DayPicker::get_day(d);
