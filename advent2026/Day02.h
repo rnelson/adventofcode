@@ -28,25 +28,17 @@ protected:
 private:
 	const std::string segment_ = "roygbv";
 
+	static bool sorted_compare(const char &a, const char &b) {
+		static std::map<char, int> valueMap = {
+			{'r', 0}, {'v', 1}, {'b', 2}, {'g', 3}, {'o', 4}, {'y', 5}
+		};
+
+		return valueMap[a] < valueMap[b];
+	}
+
 	[[nodiscard]] static std::string sort_program(const std::string &program) {
-		std::string sortedProgram;
-
-		// Count the number of instances of each waypoint letter
-		const auto rCount = std::ranges::count(program, 'r');
-		const auto oCount = std::ranges::count(program, 'o');
-		const auto yCount = std::ranges::count(program, 'y');
-		const auto gCount = std::ranges::count(program, 'g');
-		const auto bCount = std::ranges::count(program, 'b');
-		const auto vCount = std::ranges::count(program, 'v');
-
-		// ...and simply add them in order from furthest to closest, knowing we will always
-		// start at a waypoint 'r'
-		for (auto i = 0; i < rCount; i++) { sortedProgram.append("r"); }
-		for (auto i = 0; i < vCount; i++) { sortedProgram.append("v"); }
-		for (auto i = 0; i < bCount; i++) { sortedProgram.append("b"); }
-		for (auto i = 0; i < gCount; i++) { sortedProgram.append("g"); }
-		for (auto i = 0; i < yCount; i++) { sortedProgram.append("y"); }
-		for (auto i = 0; i < oCount; i++) { sortedProgram.append("o"); }
+		std::string sortedProgram = program;
+		std::ranges::sort(sortedProgram, sorted_compare);
 
 		return sortedProgram;
 	}
