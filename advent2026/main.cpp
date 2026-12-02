@@ -3,7 +3,62 @@
 #include "DayPicker.h"
 #include "helpers.h"
 
+static void printHeader();
+static int getDayNumber(int, char **);
+static bool runDay(int, bool printError = true, bool doIndividualTimer = false);
+
 int main(const int argc, char **argv) {
+	printHeader();
+
+	// Figure out what day(s) we're running
+	const auto dayNumber = getDayNumber(argc, argv);
+
+	// If the day was < 1, we're running everything. Gotta track a
+	const auto ranAll = dayNumber < 1;
+	std::set<int> ranDays;
+
+	// Start a global timer. This is used to time a single run by itself
+	// as well as getting a total timer for running all days.
+	aoc2026::timing::start_timer();
+	std::ios_base::sync_with_stdio(false);
+
+	// Run the requested day, or all if that's what was wanted
+	if (ranAll) {
+		for (auto d = 1; d <= 12; d++) {
+			if (runDay(d, false, true)) {
+				ranDays.insert(d);
+				std::cout << std::endl;
+			}
+		}
+	} else {
+		runDay(dayNumber);
+	}
+
+	// Stop the global timer and grab the total duration
+	aoc2026::timing::stop_timer();
+	const auto duration = aoc2026::timing::get_duration();
+
+	// Print out duration(s)
+	if (ranAll) {
+		std::cout << "Runtime:" << std::endl;
+
+		for (auto d = 1; d <= 12; d++) {
+			if (ranDays.contains(d)) {
+				const auto timerName = "day" + std::to_string(d);
+				const auto dayDuration = aoc2026::timing::get_duration(timerName);
+				std::cout << "   Day " << d << ": " << std::fixed << dayDuration << "s" << std::endl;
+			}
+		}
+
+		std::cout << "   Total: " << std::fixed << duration << "s" << std::endl;
+	} else {
+		std::cout << std::endl << "Runtime: " << std::fixed << duration << "s" << std::endl;
+	}
+
+	return 0;
+}
+
+static void printHeader() {
 	// @formatter:off
 	std::cout << R"(                AAA                                      CCCCCCCCCCCCC      222222222222222         000000000      222222222222222            66666666 )" << std::endl;
 	std::cout << R"(               A:::A                                  CCC::::::::::::C     2:::::::::::::::22     00:::::::::00   2:::::::::::::::22         6::::::6 )" << std::endl;
@@ -23,9 +78,10 @@ int main(const int argc, char **argv) {
 	std::cout << R"(  AAAAAA                   AAAAAAA ooooooooooo           CCCCCCCCCCCCC     22222222222222222222     000000000     22222222222222222222     666666666 )" << std::endl;
 	std::cout << std::endl << std::endl;
 	// @formatter:on
+}
 
+static int getDayNumber(const int argc, char **argv) {
 	int dayNumber = -1;
-	int returnValue = -1;
 
 	if (argc == 1) {
 		std::cout << "Day? ";
@@ -37,63 +93,38 @@ int main(const int argc, char **argv) {
 		dayNumber = static_cast<int>(i);
 	}
 
-	auto ranAll = false;
-	std::set<int> ranDays;
+	return dayNumber;
+}
 
-	aoc2026::timing::start_timer();
-	std::ios_base::sync_with_stdio(false);
+static bool runDay(const int dayNumber, const bool printError, const bool doIndividualTimer) {
+	const auto timerName = "day" + std::to_string(dayNumber);
+	bool dayRan = true;
 
-	if (dayNumber < 1) {
-		ranAll = true;
+	// Start the timer, if requested
+	if (doIndividualTimer) aoc2026::timing::start_timer(timerName);
 
-		for (auto d = 1; d <= 12; d++) {
-			const auto timerName = "day" + std::to_string(d);
-			aoc2026::timing::start_timer(timerName);
+	try {
+		Day *day = nullptr;
 
-			try {
-				Day *day = nullptr;
-				try {
-					day = DayPicker::get_day(d);
-					ranDays.insert(d);
-				} catch (std::exception &e) {}
-
-				day->run();
-
-				std::cout << std::endl;
-			} catch (std::exception &e) {}
-
-			aoc2026::timing::stop_timer(timerName);
-		}
-	} else {
 		try {
-			Day *day = DayPicker::get_day(dayNumber);
-			day->run();
-
-			returnValue = 0;
-		} catch (std::exception &e) {
-			std::cerr << e.what() << std::endl;
-			std::cerr << "unknown day " << dayNumber << ", terminating" << std::endl;
-		}
-	}
-
-	aoc2026::timing::stop_timer();
-	const auto duration = aoc2026::timing::get_duration();
-
-	if (ranAll) {
-		std::cout << "Runtime:" << std::endl;
-
-		for (auto d = 1; d <= 12; d++) {
-			if (ranDays.contains(d)) {
-				const auto timerName = "day" + std::to_string(d);
-				const auto dayDuration = aoc2026::timing::get_duration(timerName);
-				std::cout << "   Day " << d << ": " << std::fixed << dayDuration << "s" << std::endl;
+			day = DayPicker::get_day(dayNumber);
+		} catch (std::exception&) {
+			if (printError) {
+				std::cerr << "error: unknown day " << dayNumber << ", terminating" << std::endl;
 			}
+
+			dayRan = false;
 		}
 
-		std::cout << "   Total: " << std::fixed << duration << "s" << std::endl;
-	} else {
-		std::cout << std::endl << "Runtime: " << std::fixed << duration << "s" << std::endl;
+		if (nullptr != day) {
+			day->run();
+		}
+	} catch (std::exception &e) {
+		std::cerr << "error: " << e.what() << std::endl;
 	}
 
-	return returnValue;
+	// Stop the timer, if requested
+	if (doIndividualTimer) aoc2026::timing::stop_timer(timerName);
+
+	return dayRan;
 }
