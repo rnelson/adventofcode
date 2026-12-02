@@ -51,7 +51,7 @@ namespace aoc2026 {
 	}
 
 	template<class TKey, class TValue>
-	std::vector<std::pair<TKey, TValue> > sort_map_by_value(std::map<TKey, TValue> &map) {
+	std::vector<std::pair<TKey, TValue>> sort_map_by_value(std::map<TKey, TValue> &map) {
 		std::vector<std::pair<TKey, TValue> > result;
 
 		struct {
@@ -65,6 +65,8 @@ namespace aoc2026 {
 		std::sort(result.begin(), result.end(), cmp);
 		return result;
 	}
+
+	double
 }
 
 #endif //ADVENT2026_HELPERS_H
