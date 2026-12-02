@@ -51,7 +51,7 @@ int main(const int argc, char **argv) {
 		aoc2026::get_enter();
 	}
 
-	auto duration = aoc2026::stop_timer();
+	const auto duration = aoc2026::stop_timer();
 	std::cout << std::endl << "Runtime: " << std::fixed << duration << "s" << std::endl;
 
 	return returnValue;

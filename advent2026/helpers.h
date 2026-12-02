@@ -69,11 +69,11 @@ namespace aoc2026 {
 	static std::chrono::time_point<std::chrono::steady_clock> _timer_start, _timer_end;
 
 	static void start_timer() {
-		_timer_start = std::chrono::high_resolution_clock::now();
+		_timer_start = std::chrono::steady_clock::now();
 	}
 
 	static double stop_timer() {
-		_timer_end = std::chrono::high_resolution_clock::now();
+		_timer_end = std::chrono::steady_clock::now();
 		const auto duration = std::chrono::duration_cast<std::chrono::nanoseconds>(_timer_end - _timer_start) * 1e-9;
 		return duration.count();
 	}
