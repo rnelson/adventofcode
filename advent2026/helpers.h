@@ -2,11 +2,11 @@
 #define ADVENT2026_HELPERS_H
 
 #include <algorithm>
+#include <chrono>
 #include <fstream>
 #include <iostream>
 #include <list>
 #include <map>
-#include <numeric>
 #include <set>
 #include <string>
 #include <vector>
@@ -66,7 +66,17 @@ namespace aoc2026 {
 		return result;
 	}
 
-	double
+	static std::chrono::time_point<std::chrono::steady_clock> _timer_start, _timer_end;
+
+	static void start_timer() {
+		_timer_start = std::chrono::high_resolution_clock::now();
+	}
+
+	static double stop_timer() {
+		_timer_end = std::chrono::high_resolution_clock::now();
+		const auto duration = std::chrono::duration_cast<std::chrono::nanoseconds>(_timer_end - _timer_start) * 1e-9;
+		return duration.count();
+	}
 }
 
 #endif //ADVENT2026_HELPERS_H

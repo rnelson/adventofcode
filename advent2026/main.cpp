@@ -25,6 +25,7 @@ int main(const int argc, char **argv) {
 	// @formatter:on
 
 	int dayNumber = -1;
+	int returnValue = -1;
 
 	if (argc == 1) {
 		std::cout << "Day? ";
@@ -36,16 +37,22 @@ int main(const int argc, char **argv) {
 		dayNumber = static_cast<int>(i);
 	}
 
+	aoc2026::start_timer();
+	std::ios_base::sync_with_stdio(false);
+
 	try {
 		Day *day = DayPicker::get_day(dayNumber);
 		day->run();
 
-		return 0;
+		returnValue = 0;
 	} catch (std::exception &e) {
 		std::cerr << e.what() << std::endl;
 		std::cerr << "unknown day " << dayNumber << ", terminating" << std::endl;
 		aoc2026::get_enter();
-
-		return -1;
 	}
+
+	auto duration = aoc2026::stop_timer();
+	std::cout << std::endl << "Runtime: " << std::fixed << duration << "s" << std::endl;
+
+	return returnValue;
 }
