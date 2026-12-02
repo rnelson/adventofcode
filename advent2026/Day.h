@@ -14,9 +14,9 @@ public:
 	virtual ~Day() = default;
 
 	void run() {
-		loadInput(dayName + ".txt");
-		const auto testA = partA(testInput);
-		const auto testB = partB(testInput);
+		loadInput(dayName);
+		const auto testA = partA(testInputA);
+		const auto testB = partB(testInputB);
 		const auto realA = partA(realInput);
 		const auto realB = partB(realInput);
 
@@ -29,12 +29,22 @@ public:
 
 protected:
 	std::string dayName;
-	std::list<std::string> testInput;
+	std::list<std::string> testInputA;
+	std::list<std::string> testInputB;
 	std::list<std::string> realInput;
 
 	void loadInput(const std::string &filename) {
-		testInput = aoc2026::read_file("test/" + filename);
-		realInput = aoc2026::read_file("real/" + filename);
+		// The real input is always shared between both parts
+		realInput = aoc2026::read_file("real/" + filename + ".txt");
+
+		// Best test may be split into two
+		try {
+			testInputA = aoc2026::read_file("test/" + filename + ".txt");
+			testInputB = testInputA;
+		} catch (const std::exception &e) {
+			testInputA = aoc2026::read_file("test/" + filename + "a.txt");
+			testInputB = aoc2026::read_file("test/" + filename + "b.txt");
+		}
 	}
 
 	virtual std::string partA(const std::list<std::string> &input) { return ""; }

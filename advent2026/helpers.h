@@ -44,7 +44,7 @@ namespace aoc2026 {
 
 			f.close();
 		} else {
-			std::cerr << "error: unable to open \"" << filename << "\" for reading" << std::endl;
+			throw std::runtime_error("unable to open \"" + filename + "\" for reading");
 		}
 
 		return results;
