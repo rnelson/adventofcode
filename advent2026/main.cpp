@@ -40,15 +40,25 @@ int main(const int argc, char **argv) {
 	aoc2026::start_timer();
 	std::ios_base::sync_with_stdio(false);
 
-	try {
-		Day *day = DayPicker::get_day(dayNumber);
-		day->run();
+	if (dayNumber < 0) {
+		for (auto d = 0; d < 12; d++) {
+			try {
+				Day *day = DayPicker::get_day(d);
+				day->run();
 
-		returnValue = 0;
-	} catch (std::exception &e) {
-		std::cerr << e.what() << std::endl;
-		std::cerr << "unknown day " << dayNumber << ", terminating" << std::endl;
-		aoc2026::get_enter();
+				std::cout << std::endl;
+			} catch (std::exception &e) {}
+		}
+	} else {
+		try {
+			Day *day = DayPicker::get_day(dayNumber);
+			day->run();
+
+			returnValue = 0;
+		} catch (std::exception &e) {
+			std::cerr << e.what() << std::endl;
+			std::cerr << "unknown day " << dayNumber << ", terminating" << std::endl;
+		}
 	}
 
 	const auto duration = aoc2026::stop_timer();
