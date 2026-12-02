@@ -66,16 +66,44 @@ namespace aoc2026 {
 		return result;
 	}
 
-	static std::chrono::time_point<std::chrono::steady_clock> _timer_start, _timer_end;
+	namespace timing {
+		static std::map<std::string, std::chrono::time_point<std::chrono::steady_clock>> _timers;
+		const static auto DEFAULT_TIMER_NAME = std::string("__default__");
+		const static auto START_SUFFIX = std::string("__start");
+		const static auto STOP_SUFFIX = std::string("__stop");
 
-	static void start_timer() {
-		_timer_start = std::chrono::steady_clock::now();
-	}
+		static void _add_timer(const std::string &name, const std::string &suffix) {
+			auto timer = std::chrono::steady_clock::now();
+			_timers.insert_or_assign(name + suffix, timer);
+		}
 
-	static double stop_timer() {
-		_timer_end = std::chrono::steady_clock::now();
-		const auto duration = std::chrono::duration_cast<std::chrono::nanoseconds>(_timer_end - _timer_start) * 1e-9;
-		return duration.count();
+		static void start_timer(const std::string &name) {
+			_add_timer(name, START_SUFFIX);
+		}
+
+		static void start_timer() {
+			start_timer(DEFAULT_TIMER_NAME);
+		}
+
+		static void stop_timer(const std::string &name) {
+			_add_timer(name, STOP_SUFFIX);
+		}
+
+		static void stop_timer() {
+			stop_timer(DEFAULT_TIMER_NAME);
+		}
+
+		static double get_duration(const std::string &name) {
+			const auto startTimer = _timers[name + START_SUFFIX];
+			const auto endTimer = _timers[name + STOP_SUFFIX];
+
+			const auto duration = std::chrono::duration_cast<std::chrono::nanoseconds>(endTimer - startTimer) * 1e-9;
+			return duration.count();
+		}
+
+		static double get_duration() {
+			return get_duration(DEFAULT_TIMER_NAME);
+		}
 	}
 }
 

@@ -37,17 +37,32 @@ int main(const int argc, char **argv) {
 		dayNumber = static_cast<int>(i);
 	}
 
-	aoc2026::start_timer();
+	auto ranAll = false;
+	std::set<int> ranDays;
+
+	aoc2026::timing::start_timer();
 	std::ios_base::sync_with_stdio(false);
 
 	if (dayNumber < 1) {
-		for (auto d = 0; d < 12; d++) {
+		ranAll = true;
+
+		for (auto d = 1; d <= 12; d++) {
+			const auto timerName = "day" + std::to_string(d);
+			aoc2026::timing::start_timer(timerName);
+
 			try {
-				Day *day = DayPicker::get_day(d);
+				Day *day;
+				try {
+					day = DayPicker::get_day(d);
+					ranDays.insert(d);
+				} catch (std::exception &e) {}
+
 				day->run();
 
 				std::cout << std::endl;
 			} catch (std::exception &e) {}
+
+			aoc2026::timing::stop_timer(timerName);
 		}
 	} else {
 		try {
@@ -61,8 +76,24 @@ int main(const int argc, char **argv) {
 		}
 	}
 
-	const auto duration = aoc2026::stop_timer();
-	std::cout << std::endl << "Runtime: " << std::fixed << duration << "s" << std::endl;
+	aoc2026::timing::stop_timer();
+	const auto duration = aoc2026::timing::get_duration();
+
+	if (ranAll) {
+		std::cout << "Runtime:" << std::endl;
+
+		for (auto d = 1; d <= 12; d++) {
+			if (ranDays.contains(d)) {
+				const auto timerName = "day" + std::to_string(d);
+				const auto dayDuration = aoc2026::timing::get_duration(timerName);
+				std::cout << "   Day " << d << ": " << std::fixed << dayDuration << "s" << std::endl;
+			}
+		}
+
+		std::cout << "   Total: " << std::fixed << duration << "s" << std::endl;
+	} else {
+		std::cout << std::endl << "Runtime: " << std::fixed << duration << "s" << std::endl;
+	}
 
 	return returnValue;
 }
