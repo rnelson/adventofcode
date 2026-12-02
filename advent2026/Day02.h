@@ -22,7 +22,6 @@ protected:
 
 	std::string partB(const std::list<std::string> &input) override {
 		const auto &program = sort_program(input.front());
-		std::cout << "sorted program: " << program << std::endl;
 		return partA(std::list {program});
 	}
 
