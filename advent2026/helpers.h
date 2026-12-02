@@ -6,6 +6,8 @@
 #include <iostream>
 #include <list>
 #include <map>
+#include <numeric>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -15,6 +17,20 @@ namespace aoc2026 {
 
 		std::cout << "Press enter to quit...";
 		std::getline(std::cin, s);
+	}
+
+	inline std::string get_unique_characters(const std::string &input) {
+		std::set<char> chars;
+		for (auto &ch: input) {
+			chars.insert(ch);
+		}
+
+		std::string result;
+		for (const auto ch: chars) {
+			result += ch;
+		}
+
+		return result;
 	}
 
 	inline std::list<std::string> read_file(const std::string &filename) {
