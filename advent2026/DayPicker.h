@@ -6,6 +6,7 @@
 #include "Day.h"
 #include "Day01.h"
 #include "Day02.h"
+#include "Day03.h"
 
 class DayPicker {
 public:
@@ -18,6 +19,9 @@ public:
 				break;
 			case 2:
 				day = new Day02();
+				break;
+			case 3:
+				day = new Day03();
 				break;
 			default:
 				throw std::range_error("unknown day");

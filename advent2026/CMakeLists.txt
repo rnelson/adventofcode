@@ -8,4 +8,5 @@ add_executable(advent2026 main.cpp
         helpers.h
         DayPicker.h
         Day01.h
-        Day02.h)
+        Day02.h
+        Day03.h)
