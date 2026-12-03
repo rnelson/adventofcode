@@ -49,9 +49,10 @@ private:
 				const auto distance = abs(static_cast<long long>(tree.second) - static_cast<long long>(otherTree.second));
 
 				auto expectedOne = std::make_pair(tree.first + distance, tree.second);
-				auto expectedTwo = std::make_pair(tree.first + distance, tree.second + distance);
+				auto expectedTwo = std::make_pair(tree.first, tree.second + distance);
+				auto expectedThree = std::make_pair(tree.first + distance, tree.second + distance);
 
-				if (forest.contains(expectedOne) && forest.contains(expectedTwo)) {
+				if (forest.contains(expectedOne) && forest.contains(expectedTwo) && forest.contains(expectedThree)) {
 					result.emplace(tree, distance);
 				}
 			}
