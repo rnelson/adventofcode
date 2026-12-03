@@ -10,7 +10,7 @@ public:
 protected:
 	std::string partA(const std::list<std::string> &input) override {
 		aoc2026::structures::Grid<char> grid(input.front().length(), input.front().length());
-		//buildTestGrid(grid);
+		// buildTestGrid(grid);
 		buildGrid(grid, input);
 
 		return grid.to_string();
