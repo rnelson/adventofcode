@@ -40,25 +40,29 @@ private:
 		}
 	}
 
-	static std::set<std::tuple<Day3Tree, Day3Tree, Day3Tree, Day3Tree>> findSquares(aoc2026::structures::Grid<char> &grid, const bool allowRotation = false) {
+	static std::set<std::tuple<Day3Tree, Day3Tree, Day3Tree, Day3Tree>>
+	findSquares(aoc2026::structures::Grid<char> &grid, const bool allowRotation = false) {
 		std::set<std::tuple<Day3Tree, Day3Tree, Day3Tree, Day3Tree>> result;
 
 		const auto forest = grid.find_all('#');
 
-		for (const auto tree : forest) {
-			for (const auto otherTree : forest) {
+		for (const auto tree: forest) {
+			for (const auto otherTree: forest) {
 				// Don't look at this same tree, and only look at other trees in the same row
-				if (tree.first == otherTree.first && tree.second == otherTree.second) continue;
+				if (tree.first == otherTree.first && tree.second == otherTree.second)
+					continue;
 
 				// We don't want to rotate all points from our current
-				if (tree.first > otherTree.first || tree.second <= otherTree.second) continue;
+				if (tree.first > otherTree.first || tree.second <= otherTree.second)
+					continue;
 
 				// Find our deltas
 				const auto deltaRow = static_cast<long long>(otherTree.first) - static_cast<long long>(tree.first);
 				const auto deltaCol = static_cast<long long>(tree.second) - static_cast<long long>(otherTree.second);
 
 				// If we aren't allowing rotation, don't do a `deltaRow` that isn't 0
-				if (!allowRotation && deltaRow != 0) continue;
+				if (!allowRotation && deltaRow != 0)
+					continue;
 
 				// Always take `tree` to be the upper left point in the square, then just make our next three
 				auto expectedOne = std::make_pair(tree.first + deltaCol, tree.second + deltaRow);
