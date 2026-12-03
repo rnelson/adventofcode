@@ -40,7 +40,6 @@ namespace aoc2026::structures {
 				for (std::size_t row = 0; row < this->rows_; row++) {
 					auto item = this->dataSpan_[row, column];
 					result.append(std::format("{}", item));
-					;
 					result.append(" ");
 				}
 
