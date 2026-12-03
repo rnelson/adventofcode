@@ -42,8 +42,8 @@ private:
 		}
 	}
 
-	static std::vector<std::pair<std::pair<std::size_t, std::size_t>, std::size_t>> findSquares(aoc2026::structures::Grid<char> &grid) {
-		std::vector<std::pair<std::pair<std::size_t, std::size_t>, std::size_t>> result;
+	static std::set<std::pair<std::pair<std::size_t, std::size_t>, std::size_t>> findSquares(aoc2026::structures::Grid<char> &grid) {
+		std::set<std::pair<std::pair<std::size_t, std::size_t>, std::size_t>> result;
 
 		const auto forest = grid.find_all('#');
 
@@ -60,7 +60,7 @@ private:
 				auto expectedTwo = std::make_pair(tree.first + distance, tree.second + distance);
 
 				if (forest.contains(expectedOne) && forest.contains(expectedTwo)) {
-					result.emplace_back(tree, distance);
+					result.emplace(tree, distance);
 				}
 			}
 		}
