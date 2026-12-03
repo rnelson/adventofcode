@@ -18,7 +18,11 @@ protected:
 	}
 
 	std::string partB(const std::list<std::string> &input) override {
-		return std::string("");
+		aoc2026::structures::Grid<char> grid(input.front().length(), input.front().length());
+		buildGrid(grid, input);
+
+		auto squares = findSquares(grid, true);
+		return std::to_string(squares.size());
 	}
 
 private:
@@ -34,7 +38,7 @@ private:
 		}
 	}
 
-	static std::set<std::pair<std::pair<std::size_t, std::size_t>, std::size_t>> findSquares(aoc2026::structures::Grid<char> &grid) {
+	static std::set<std::pair<std::pair<std::size_t, std::size_t>, std::size_t>> findSquares(aoc2026::structures::Grid<char> &grid, bool allowRotation = false) {
 		std::set<std::pair<std::pair<std::size_t, std::size_t>, std::size_t>> result;
 
 		const auto forest = grid.find_all('#');
