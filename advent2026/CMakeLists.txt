@@ -9,7 +9,8 @@ add_executable(${PROJECT_NAME} main.cpp
         DayPicker.h
         Day01.h
         Day02.h
-        Day03.h)
+        Day03.h
+        structures.h)
 
 find_package(OpenMP)
 target_link_libraries(${PROJECT_NAME} PRIVATE OpenMP::OpenMP_CXX)
