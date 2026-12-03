@@ -65,15 +65,6 @@ private:
 			}
 		}
 
-		// auto rows = grid.rows();
-		// auto cols = grid.cols();
-		//
-		// for (std::size_t row = 0; row < rows; row++) {
-		// 	for (std::size_t col = 0; col < cols; col++) {
-		// 		//
-		// 	}
-		// }
-
 		return result;
 	}
 };
