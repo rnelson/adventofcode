@@ -14,7 +14,7 @@ protected:
 		aoc2026::structures::Grid<char> grid(input.size(), input.front().length());
 		buildGrid(grid, input);
 
-		auto squares = findSquares(grid);
+		const auto squares = findSquares(grid);
 		return std::to_string(squares.size());
 	}
 
@@ -22,7 +22,7 @@ protected:
 		aoc2026::structures::Grid<char> grid(input.size(), input.front().length());
 		buildGrid(grid, input);
 
-		auto squares = findSquares(grid, true);
+		const auto squares = findSquares(grid, true);
 		return std::to_string(squares.size());
 	}
 
