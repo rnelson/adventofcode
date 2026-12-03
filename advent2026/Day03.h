@@ -18,13 +18,7 @@ protected:
 	}
 
 	std::string partB(const std::list<std::string> &input) override {
-		std::string result;
-
-		for (const auto &line: input) {
-			result += line;
-		}
-
-		return result;
+		return std::string("");
 	}
 
 private:
