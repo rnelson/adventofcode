@@ -13,8 +13,6 @@ protected:
 		aoc2026::structures::Grid<char> grid(input.front().length(), input.front().length());
 		buildGrid(grid, input);
 
-		// return grid.to_string();
-
 		auto squares = findSquares(grid);
 		return std::to_string(squares.size());
 	}
