@@ -1,57 +1,67 @@
 ﻿#ifndef ADVENT2026_STRUCTURES_H
 #define ADVENT2026_STRUCTURES_H
+#include <mdspan>
 #include <string>
 
 namespace aoc2026::structures {
 	template <typename T>
 	class Grid {
 	public:
-		Grid(const std::size_t cols, const std::size_t rows) {
-			this->cols = cols;
-			this->rows = rows;
+		Grid(const std::size_t rows, const std::size_t cols) {
+			this->cols_ = cols;
+			this->rows_ = rows;
 
-			this->data = new T[cols * rows + 1];
 			for (std::size_t column = 0; column < cols; column++) {
 				for (std::size_t row = 0; row < rows; row++) {
-					this->data[position(column, row)] = ' ';
+					this->data_.push_back({});
 				}
 			}
-			this->data[position(cols, rows) + 1] = '\0';
+
+			this->dataSpan_ = std::mdspan(this->data_.data(), this->rows_, this->cols_);
 		}
 
-		~Grid() {
-			delete[] this->data;
+		[[nodiscard]] int rows() const {
+			return static_cast<int>(this->rows_);
+		}
+
+		[[nodiscard]] int cols() const {
+			return static_cast<int>(this->cols_);
+		}
+
+		[[nodiscard]] int size() const {
+			return rows() * cols();
 		}
 
 		void set(const std::size_t column, const std::size_t row, const T value) {
-			this->data[position(column, row)] = value;
+			auto ms = std::mdspan(this->data_.data(), this->rows_, this->cols_);
+			this->dataSpan_[row, column] = value;
 		}
 
 		T get(const std::size_t column, const std::size_t row) {
-			return this->data[position(column, row)];
+			return this->dataSpan_[row, column];
 		}
 
 		std::string to_string() {
 			std::string result;
 
-			for (std::size_t column = 0; column < this->cols; column++) {
-				for (std::size_t row = 0; row < this->rows; row++) {
-					result += std::to_string(get(column, row));
-					result += std::string(" ");
+			for (std::size_t column = 0; column < this->cols_; column++) {
+				for (std::size_t row = 0; row < this->rows_; row++) {
+					auto item = this->dataSpan_[row, column];
+					result.append(std::format("{}", item));;
+					result.append(" ");
 				}
+
+				result.append("\n");
 			}
 
 			return result;
 		}
 
 	private:
-		T *data;
-		std::size_t cols;
-		std::size_t rows;
-
-		[[nodiscard]] std::size_t position(const std::size_t column, const std::size_t row) const {
-			return row * this->rows + column;
-		}
+		std::vector<T> data_;
+		std::size_t cols_;
+		std::size_t rows_;
+		std::mdspan<T, std::dextents<std::size_t, 2>> dataSpan_;
 	};
 }
 
