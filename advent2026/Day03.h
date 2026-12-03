@@ -1,9 +1,10 @@
 ﻿#ifndef ADVENT2026_DAY03_H
 #define ADVENT2026_DAY03_H
-#include <cstdlib>
 
 #include "Day.h"
 #include "structures.h"
+
+using Day3Tree = std::pair<std::size_t, std::size_t>;
 
 class Day03 : public Day {
 public:
@@ -39,8 +40,8 @@ private:
 		}
 	}
 
-	static std::set<std::pair<std::pair<std::size_t, std::size_t>, std::tuple<std::pair<std::size_t, std::size_t>, std::pair<std::size_t, std::size_t>, std::pair<std::size_t, std::size_t>>>> findSquares(aoc2026::structures::Grid<char> &grid, bool allowRotation = false) {
-		std::set<std::pair<std::pair<std::size_t, std::size_t>, std::tuple<std::pair<std::size_t, std::size_t>, std::pair<std::size_t, std::size_t>, std::pair<std::size_t, std::size_t>>>> result;
+	static std::set<std::tuple<Day3Tree, Day3Tree, Day3Tree, Day3Tree>> findSquares(aoc2026::structures::Grid<char> &grid, const bool allowRotation = false) {
+		std::set<std::tuple<Day3Tree, Day3Tree, Day3Tree, Day3Tree>> result;
 
 		const auto forest = grid.find_all('#');
 
@@ -49,7 +50,8 @@ private:
 				// Don't look at this same tree, and only look at other trees in the same row
 				if (tree.first == otherTree.first && tree.second == otherTree.second) continue;
 
-				if (tree.first > otherTree.first || otherTree.second <= tree.second) continue;
+				// We don't want to rotate all points from our current
+				if (tree.first > otherTree.first || tree.second <= otherTree.second) continue;
 
 				// Find our deltas
 				const auto deltaRow = static_cast<long long>(otherTree.first) - static_cast<long long>(tree.first);
@@ -59,20 +61,12 @@ private:
 				if (!allowRotation && deltaRow != 0) continue;
 
 				// Always take `tree` to be the upper left point in the square, then just make our next three
-				auto expectedOne = otherTree;
+				auto expectedOne = std::make_pair(tree.first + deltaCol, tree.second + deltaRow);
 				auto expectedTwo = std::make_pair(otherTree.first + deltaCol, otherTree.second + deltaRow);
-				auto expectedThree = std::make_pair(tree.first + deltaCol, tree.second + deltaRow);
-
-				// Move on if any of our expected points are out of the boundaries of the grid
-				if (expectedOne.first < 0 || expectedOne.first > grid.rows() ||
-					expectedOne.second < 0 || expectedOne.second > grid.cols() ||
-					expectedTwo.first < 0 || expectedTwo.first > grid.rows() ||
-					expectedTwo.second < 0 || expectedTwo.second > grid.cols())
-					continue;
 
 				// And finally, check to see if those three points all have trees
 				if (forest.contains(expectedOne) && forest.contains(expectedTwo)) {
-					result.emplace(tree, std::make_tuple(otherTree, expectedOne, expectedTwo));
+					result.emplace(std::make_tuple(tree, otherTree, expectedOne, expectedTwo));
 				}
 			}
 		}
