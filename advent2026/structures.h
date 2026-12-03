@@ -49,6 +49,20 @@ namespace aoc2026::structures {
 			return result;
 		}
 
+		std::set<std::pair<std::size_t, std::size_t>> find_all(T value) {
+			std::set<std::pair<std::size_t, std::size_t>> result;
+
+			for (std::size_t row = 0; row < this->rows_; row++) {
+				for (std::size_t column = 0; column < this->cols_; column++) {
+					if (value == this->dataSpan_[row, column]) {
+						result.emplace(row, column);
+					}
+				}
+			}
+
+			return result;
+		}
+
 	private:
 		std::vector<T> data_;
 		std::size_t cols_;
