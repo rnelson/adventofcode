@@ -19,11 +19,17 @@ namespace aoc2026 {
 		std::getline(std::cin, s);
 	}
 
-	inline std::string get_unique_characters(const std::string &input) {
+	inline std::set<char> get_unique_characters_set(const std::string &input) {
 		std::set<char> chars;
 		for (auto &ch: input) {
 			chars.insert(ch);
 		}
+
+		return chars;
+	}
+
+	inline std::string get_unique_characters(const std::string &input) {
+		const auto chars = get_unique_characters_set(input);
 
 		std::string result;
 		for (const auto ch: chars) {
