@@ -2,9 +2,9 @@
 #define ADVENT2026_DAY04_H
 #include "Day.h"
 
-class Day04 : public Day {
+class Day05 : public Day {
 public:
-	Day04() : Day("Day04") {}
+	Day05() : Day("Day05") {}
 
 protected:
 	std::string partA(const std::list<std::string> &input) override {
