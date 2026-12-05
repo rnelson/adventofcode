@@ -10,6 +10,50 @@
 void Microwave::press(const std::string &input) {
 	parse(input);
 
+	// Saving this here to toss it into soruce control. This is the set of button presses shown on the page.
+	//		parse(std::string("[3] [3] [bksp] [bksp] [1] [2] [3] [*11] [bksp] [bksp] [bksp] [1] [8] [/7] [/7] [bksp] [1] [0] [1] [1->8] [bksp] [bksp] [bksp] [0->8] [bksp] [1] [2] [3] [oct] [oct] [bksp] [bksp] [bksp] [2] [6] [bksp] [bksp] [bksp]"));
+	// Expected output (with the debugging prints at the bottom):
+	//		Initial() => 0
+	//		Number(3, 0) => 3
+	//		Number(3, 0) => 33
+	//		Backspace(0, 0) => 3
+	//		Backspace(0, 0) => 0
+	//		Number(1, 0) => 1
+	//		Number(2, 0) => 12
+	//		Number(3, 0) => 123
+	//		Multiply(11, 0) => 1353
+	//		Backspace(0, 0) => 135
+	//		Backspace(0, 0) => 13
+	//		Backspace(0, 0) => 1
+	//		Number(1, 0) => 11
+	//		Number(8, 0) => 118
+	//		Divide(7, 0) => 16
+	//		Divide(7, 0) => 2
+	//		Backspace(0, 0) => 0
+	//		Number(1, 0) => 1
+	//		Number(0, 0) => 10
+	//		Number(1, 0) => 101
+	//		Replace(1, 8) => 808
+	//		Backspace(0, 0) => 80
+	//		Backspace(0, 0) => 8
+	//		Backspace(0, 0) => 0
+	//		Replace(0, 8) => 8
+	//		Backspace(0, 0) => 0
+	//		Number(1, 0) => 1
+	//		Number(2, 0) => 12
+	//		Number(3, 0) => 123
+	//		Octal(0, 0) => 173
+	//		Octal(0, 0) => 255
+	//		Backspace(0, 0) => 25
+	//		Backspace(0, 0) => 2
+	//		Backspace(0, 0) => 0
+	//		Number(2, 0) => 2
+	//		Number(6, 0) => 26
+	//		Backspace(0, 0) => 2
+	//		Backspace(0, 0) => 0
+	//		Backspace(0, 0) => 0
+
+	std::cout << "Initial() => " << value_ << std::endl;
 	for (const auto &button: buttons_) {
 		std::string operation = "Unknown";
 		mw_value op1 = std::get<1>(button);
@@ -72,8 +116,8 @@ void Microwave::press(const std::string &input) {
 				break;
 		}
 
-		//std::cout << operation << "(" << std::to_string(std::get<1>(button)) << ", "
-		//		  << std::to_string(std::get<2>(button)) << ")" << std::endl;
+		std::cout << operation << "(" << std::to_string(std::get<1>(button)) << ", "
+				  << std::to_string(std::get<2>(button)) << ") => " << value_ << std::endl;
 	}
 
 	std::cout << std::endl;
