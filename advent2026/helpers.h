@@ -58,6 +58,18 @@ namespace aoc2026 {
 		return results;
 	}
 
+	inline std::string replace_all(const std::string &input, const std::string &search, const std::string &replace) {
+		std::string result = search;
+
+		std::string::size_type position = 0;
+		while ((position = input.find(search, position)) != std::string::npos) {
+			result.replace(position, search.length(), replace);
+			position += replace.length();
+		}
+
+		return result;
+	}
+
 	template<class TKey, class TValue>
 	std::vector<std::pair<TKey, TValue>> sort_map_by_value(std::map<TKey, TValue> &map) {
 		std::vector<std::pair<TKey, TValue>> result;
