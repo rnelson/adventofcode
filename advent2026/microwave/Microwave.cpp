@@ -38,7 +38,7 @@ void Microwave::press(const std::string &input) {
 			case mw_button::Divide:
 				operation = "Divide";
 
-				val *= op1;
+				val /= op1;
 				value_ = std::to_string(val);
 
 				break;
@@ -51,7 +51,7 @@ void Microwave::press(const std::string &input) {
 			case mw_button::Octal:
 				operation = "Octal";
 
-				ss << std::oct << value_;
+				ss << std::oct << aoc2026::strtol(value_);
 				value_ = ss.str();
 
 				break;
@@ -59,6 +59,9 @@ void Microwave::press(const std::string &input) {
 				operation = "Backspace";
 
 				value_ = value_.substr(0, value_.length() - 1);
+				if (value_.empty()) {
+					value_ = "0";
+				}
 
 				break;
 			default:

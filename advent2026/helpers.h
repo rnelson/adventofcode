@@ -59,7 +59,7 @@ namespace aoc2026 {
 	}
 
 	inline std::string replace_all(const std::string &input, const std::string &search, const std::string &replace) {
-		std::string result = search;
+		std::string result = input;
 
 		std::string::size_type position = 0;
 		while ((position = input.find(search, position)) != std::string::npos) {
