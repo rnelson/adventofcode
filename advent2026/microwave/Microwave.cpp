@@ -10,7 +10,6 @@
 void Microwave::press(const std::string &input) {
 	parse(input);
 
-	std::cout << "Initial() => " << value_ << std::endl;
 	for (const auto &button: buttons_) {
 		std::string operation = "Unknown";
 		mw_value op1 = std::get<1>(button);
