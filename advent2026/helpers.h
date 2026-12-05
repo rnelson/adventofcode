@@ -12,8 +12,19 @@
 #include <vector>
 
 namespace aoc2026 {
+	[[nodiscard]] inline std::string combine(const std::vector<std::string> &bits, const char *glue = " ") {
+		std::string result;
+
+		for (const auto& bit: bits) {
+			result += bit;
+			result += glue;
+		}
+
+		return result;
+	}
+
 	template<typename T>
-	std::vector<std::vector<T>> get_permutations(const std::vector<T> &input) {
+	[[nodiscard]] std::vector<std::vector<T>> get_permutations(const std::vector<T> &input) {
 		const auto fullVectorSize = input.size();
 		std::vector<bool> buff(fullVectorSize);
 		std::vector<std::vector<T>> result;

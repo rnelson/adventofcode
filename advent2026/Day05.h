@@ -11,7 +11,6 @@ public:
 
 protected:
 	std::string partA(const std::list<std::string> &input) override {
-		std::string result;
 		std::set<mw_value> uniqueValues;
 
 		for (const auto &line: input) {
@@ -19,11 +18,7 @@ protected:
 			const auto permutations = aoc2026::get_permutations(tokens);
 
 			for (const auto &permutation: permutations) {
-				// Combine the individual tokens back into a big line
-				std::string permutatedLine;
-				for (const auto &token: permutation) {
-					permutatedLine += token + " ";
-				}
+				const auto permutatedLine = aoc2026::combine(permutation);
 
 				Microwave mw;
 				mw.press(permutatedLine);
@@ -31,16 +26,14 @@ protected:
 
 				std::cout << permutatedLine << ": " << mw.value() << std::endl;
 			}
-
-			/*
-			result += line;
-			Microwave mw;
-			mw.press(line);
-			std::cout << "value: " << mw.value() << std::endl;
-			*/
 		}
 
-		return std::to_string(std::accumulate(uniqueValues.begin(), uniqueValues.end(), 0));
+		mw_value result{0};
+		for (const auto &value: uniqueValues) {
+			result += value;
+		}
+
+		return std::to_string(result);
 	}
 
 	std::string partB(const std::list<std::string> &input) override {
