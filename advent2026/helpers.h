@@ -12,6 +12,41 @@
 #include <vector>
 
 namespace aoc2026 {
+	template<typename T>
+	std::vector<std::vector<T>> get_permutations(const std::vector<T> &input) {
+		const auto fullVectorSize = input.size();
+		std::vector<bool> buff(fullVectorSize);
+		std::vector<std::vector<T>> result;
+
+		for (auto r{0}; r <= fullVectorSize; r++) {
+			std::fill(buff.begin() + r, buff.end(), true);
+
+			do {
+				std::vector<T> perm;
+
+				for (auto i{0}; i < fullVectorSize; i++) {
+					if (buff[i] == false) {
+						perm.push_back(input[i]);
+					}
+				}
+
+				result.push_back(perm);
+			} while (std::ranges::next_permutation(buff).found);
+
+			std::ranges::fill(buff, false);
+		}
+
+		return result;
+	}
+
+	template<typename T>
+	std::vector<std::vector<T>> get_permutations(const std::list<T> &input) {
+		std::vector<T> vectorInput;
+		vectorInput.append_range(input);
+
+		return get_permutations(vectorInput);
+	}
+
 	inline void get_enter() {
 		std::string s;
 
@@ -34,6 +69,30 @@ namespace aoc2026 {
 		std::string result;
 		for (const auto ch: chars) {
 			result += ch;
+		}
+
+		return result;
+	}
+
+	[[nodiscard]] inline std::vector<std::string> split_string(const std::string &input) {
+		std::vector<std::string> result;
+		std::stringstream ss(input);
+		std::string field;
+		char ws_delim;
+
+		ss >> std::noskipws;
+
+		while (true) {
+			if (ss >> field) {
+				result.push_back(field);
+			} else if (ss.eof()) {
+				break;
+			} else {
+				result.emplace_back();
+			}
+
+			ss.clear();
+			ss >> ws_delim;
 		}
 
 		return result;

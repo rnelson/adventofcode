@@ -10,6 +10,8 @@
 void Microwave::press(const std::string &input) {
 	parse(input);
 
+	//const auto perms = aoc2026::get_permutations(tokens_);
+
 	for (const auto &button: buttons_) {
 		std::string operation = "Unknown";
 		mw_value op1 = std::get<1>(button);
