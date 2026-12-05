@@ -39,6 +39,8 @@ namespace aoc2026 {
 		return result;
 	}
 
+	inline long strtol(const std::string &input, int radix = 10) { return ::strtol(input.c_str(), nullptr, radix); }
+
 	inline std::list<std::string> read_file(const std::string &filename) {
 		std::list<std::string> results;
 
