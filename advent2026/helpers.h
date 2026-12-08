@@ -85,6 +85,17 @@ namespace aoc2026 {
 		return result;
 	}
 
+	template <typename T>
+	[[nodiscard]] std::vector<T> list_to_vector(const std::list<std::string> &input) {
+		std::vector<T> result;
+
+		for (const auto &item: input) {
+			result.emplace_back(item);
+		}
+
+		return result;
+	}
+
 	[[nodiscard]] inline std::vector<std::string> split_string(const std::string &input) {
 		std::vector<std::string> result;
 		std::stringstream ss(input);

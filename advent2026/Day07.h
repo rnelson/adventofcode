@@ -1,5 +1,6 @@
 ﻿#ifndef ADVENT2026_DAY07_H
 #define ADVENT2026_DAY07_H
+#include <omp.h>
 #include "Day.h"
 
 using d7c_t = long long;
@@ -7,7 +8,10 @@ using D7Map = std::map<std::string, std::pair<d7c_t, d7c_t>>;
 
 class Day07Coordinate {
 public:
-	Day07Coordinate(const d7c_t f, const d7c_t s) : first(f), second(s) {}
+	Day07Coordinate(const d7c_t f, const d7c_t s) : first(f), second(s) {
+		omp_set_dynamic(0);
+		omp_set_num_threads(16);
+	}
 
 	d7c_t first;
 	d7c_t second;
@@ -35,16 +39,23 @@ protected:
 
 	[[nodiscard]] static D7Map parse(const std::list<std::string> &input, const std::string &special = std::string("SHOVEL")) {
 		D7Map result;
-		std::list<std::string> unknownList = input;
+		std::vector<std::string> unknownList = aoc2026::list_to_vector<std::string>(input);
 		bool loopAgain = true;
+		int i, cnt = 0;
 
+		// If OpenMP doesn't work, could find instructions that don't matter, working backwards from `special` and only
+		// process those. It'd be a big bit of preprocessing of `unknownList`
+
+		#pragma omp parallel default(none) private(i) shared(result, unknownList, loopAgain, input, special, cnt)
 		while (loopAgain) {
 			loopAgain = false;
 
-			std::list<std::string> instructions = unknownList;
+			std::vector<std::string> instructions = unknownList;
 			unknownList.clear();
 
-			for (const auto &line: instructions) {
+			#pragma omp for
+			for (i = 0; i < instructions.size(); i++) {
+				const auto &line = instructions.at(i);
 				std::string name;
 				std::pair<d7c_t, d7c_t> location;
 
@@ -57,6 +68,8 @@ protected:
 						break;
 					}
 				}
+
+				std::cout << ">> loop " << ++cnt << std::endl;
 			}
 		}
 
