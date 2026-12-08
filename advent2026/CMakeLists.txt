@@ -13,7 +13,8 @@ add_executable(${PROJECT_NAME} main.cpp
         structures.h
         Day05.h
         microwave/Microwave.cpp
-        microwave/Microwave.h)
+        microwave/Microwave.h
+        Day07.h)
 
 find_package(OpenMP)
 target_link_libraries(${PROJECT_NAME} PRIVATE OpenMP::OpenMP_CXX)
