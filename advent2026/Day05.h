@@ -13,6 +13,11 @@ protected:
 	std::string partA(const std::list<std::string> &input) override {
 		std::set<mw_value> uniqueValues;
 
+		// std::vector(input.begin(), input.end())
+		auto *inputArray = new std::string[input.size()];
+		std::ranges::copy(input, inputArray);
+		const auto perms = aoc2026::get_permutations(inputArray, 3);
+
 		for (const auto &line: input) {
 			const auto tokens = aoc2026::split_string(line);
 			const auto permutations = aoc2026::get_permutations(tokens);
