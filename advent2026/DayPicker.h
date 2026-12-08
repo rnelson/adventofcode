@@ -1,14 +1,13 @@
 ﻿#ifndef ADVENT2026_DAYPICKER_H
 #define ADVENT2026_DAYPICKER_H
 
-#include <iostream>
-
 #include "Day.h"
 #include "Day01.h"
 #include "Day02.h"
 #include "Day03.h"
 #include "Day05.h"
 #include "Day07.h"
+#include "Day08.h"
 
 class DayPicker {
 public:
@@ -30,6 +29,9 @@ public:
 				break;
 			case 7:
 				day = new Day07();
+				break;
+			case 8:
+				day = new Day08();
 				break;
 			default:
 				throw std::range_error("unknown day");
