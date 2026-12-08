@@ -26,16 +26,14 @@ protected:
 	}
 
 	std::string partB(const std::list<std::string> &input) override {
-		std::string result;
-
-		for (const auto &line: input) {
-			result += line;
-		}
-
-		return result;
+		const auto &special = std::string("X");
+		const auto map = parse(input, special);
+		auto coordinates =
+				std::string(std::to_string(map.at(special).first) + "," + std::to_string(map.at(special).second));
+		return coordinates;
 	}
 
-	[[nodiscard]] static D7Map parse(const std::list<std::string> &input) {
+	[[nodiscard]] static D7Map parse(const std::list<std::string> &input, const std::string &special = std::string("SHOVEL")) {
 		D7Map result;
 		std::list<std::string> unknownList = input;
 		bool loopAgain = true;
@@ -54,7 +52,7 @@ protected:
 					loopAgain = true;
 					unknownList.push_back(line);
 				} else {
-					if ("SHOVEL" == name) {
+					if (special == name) {
 						loopAgain = false;
 						break;
 					}
