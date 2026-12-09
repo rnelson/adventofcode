@@ -24,7 +24,7 @@ namespace aoc2026 {
 	}
 
 	template<typename T>
-	[[nodiscard]] std::vector<std::vector<T>> get_permutations(const std::vector<T> &input) {
+	[[nodiscard]] std::vector<std::vector<T>> get_permutations(const std::vector<T> &input, const int &size = -1) {
 		const auto fullVectorSize = input.size();
 		std::vector<bool> buff(fullVectorSize);
 		std::vector<std::vector<T>> result;
@@ -41,7 +41,9 @@ namespace aoc2026 {
 					}
 				}
 
-				result.push_back(perm);
+				if (size != -1 && size == perm.size()) {
+					result.push_back(perm);
+				}
 			} while (std::ranges::next_permutation(buff).found);
 
 			std::ranges::fill(buff, false);
@@ -51,11 +53,11 @@ namespace aoc2026 {
 	}
 
 	template<typename T>
-	std::vector<std::vector<T>> get_permutations(const std::list<T> &input) {
+	std::vector<std::vector<T>> get_permutations(const std::list<T> &input, const int &size = -1) {
 		std::vector<T> vectorInput;
 		vectorInput.append_range(input);
 
-		return get_permutations(vectorInput);
+		return get_permutations(vectorInput, size);
 	}
 
 	inline void get_enter() {
